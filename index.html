@@ -40,6 +40,9 @@ a{color:inherit}
 .pagina{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
 section{padding:clamp(3rem,8vw,6rem) 0;border-top:1px solid var(--linea)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Oggetti 3D: piccolo set fotografico, grigio molto chiaro e più luminoso al centro. */
+.oggetto3d{background:radial-gradient(ellipse 68% 62% at 50% 46%,#FBFBFA 0%,#F0F1EF 55%,#E3E5E2 100%);cursor:grab;-webkit-user-select:none;user-select:none}
+.oggetto3d.preso{cursor:grabbing}
 </style>
 </head>
 <body>
@@ -158,7 +161,8 @@ section{padding:clamp(3rem,8vw,6rem) 0;border-top:1px solid var(--linea)}
 
 <style>
 .settori{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2rem}
-.settori svg{display:block;width:100%;height:auto;margin-bottom:1rem;border-bottom:1px solid var(--linea)}
+.settori svg,.settori canvas{display:block;width:100%;height:auto;margin-bottom:1rem;border-bottom:1px solid var(--linea)}
+.settori canvas{aspect-ratio:4/3}
 .settori h3{font-size:1.4rem;margin-bottom:.45rem}
 .settori p{color:var(--grigio);font-size:.97rem}
 .avviso{margin-top:2rem;font-size:.9rem;color:var(--grigio)}
@@ -190,7 +194,7 @@ section{padding:clamp(3rem,8vw,6rem) 0;border-top:1px solid var(--linea)}
       <path fill="none" fill-rule="evenodd" stroke="#18201F" stroke-width="1.6" stroke-linejoin="round" d="M52 108 C72 100 98 102 112 116 C140 150 200 162 252 168 C312 175 360 186 364 208 L364 226 L132 226 L122 234 L52 234 Z"/><path d="M52 212 L364 212" fill="none" stroke="#18201F" stroke-width="1.6"/>
     </svg><h3 data-en="Leather goods and fashion">Pelletteria e moda</h3><p data-en="Bag prototypes, jigs, moulds, hardware and accessories for those who produce for the major brands.">Prototipi di borse, dime, forme, minuteria e accessori per chi produce per i grandi marchi.</p></div>
   </div>
-  <p class="avviso" data-en="Illustrations. Photos of the work are coming soon.">Illustrazioni. Le foto dei lavori arrivano presto.</p>
+  <p class="avviso" data-en="Demonstration models. Photos of the work are coming soon.">Modelli dimostrativi. Le foto dei lavori arrivano presto.</p>
 </div></section>
 
 <style>
@@ -234,6 +238,8 @@ section{padding:clamp(3rem,8vw,6rem) 0;border-top:1px solid var(--linea)}
 .da-completare{border:1px dashed #8FA0FF;padding:0 .4rem;color:#C9D0FF}
 footer{background:var(--inchiostro);color:#B9C2BD;font-size:.88rem;padding:1.4rem 0 2rem}
 footer .pagina{border-top:1px solid #3A4543;padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between}
+footer .crediti{flex-basis:100%;font-size:.78rem;color:#8E9994}
+footer .crediti a{color:inherit}
 </style>
 <section id="contatti"><div class="pagina">
   <h2 data-en="Do you have a part to make or a job to simplify?">Hai un pezzo da realizzare o un lavoro da semplificare?</h2>
@@ -249,6 +255,7 @@ footer .pagina{border-top:1px solid #3A4543;padding-top:1.2rem;display:flex;flex
 <footer><div class="pagina">
   <span>© 2026 Paolo Morandi, www.paolomorandi.eu</span>
   <span>P. IVA 06353860486</span>
+  <span class="crediti" data-en="3D model of the supercar: «Generic Supercar» by Mona x Supercars, <a href=&quot;https://creativecommons.org/licenses/by/4.0/&quot; rel=&quot;license&quot;>CC BY 4.0</a>, modified.">Modello 3D della supercar: «Generic Supercar» di Mona x Supercars, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>, modificato.</span>
 </div></footer>
 
 <script>
@@ -269,6 +276,7 @@ footer .pagina{border-top:1px solid #3A4543;padding-top:1.2rem;display:flex;flex
   if(salvata==='en'||(!salvata&&!/^it/i.test(navigator.language||'it')))imposta('en');
 
   // Forma a strati: punti di scansione sopra, strati di stampa sotto.
+  window.avviaStrati2D=function(){
   var c=document.getElementById('strati'),x=c.getContext('2d');
   var fermo=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W=0,H=0,STRATI=54,PUNTI=72;
@@ -302,7 +310,13 @@ footer .pagina{border-top:1px solid #3A4543;padding-top:1.2rem;display:flex;flex
   misura();
   window.addEventListener('resize',function(){misura();if(fermo)disegna(9000)});
   if(fermo)disegna(9000);else requestAnimationFrame(ciclo);
+  };
 })();
+</script>
+<script type="module" src="js/oggetti3d.js"></script>
+<script>
+// Se il modulo 3D non si carica (browser vecchio, file mancante), torna il disegno 2D di apertura.
+addEventListener('load',function(){setTimeout(function(){if(!window.strati3D&&window.avviaStrati2D)window.avviaStrati2D()},1500)});
 </script>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
@@ -324,8 +338,11 @@ footer .pagina{border-top:1px solid #3A4543;padding-top:1.2rem;display:flex;flex
     });
     gsap.from('#contatti h2',{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#contatti',start:'top 75%',once:true}});
     // La riga blu scorre sulle illustrazioni mentre si scende, come una scansione.
-    gsap.fromTo('.settori .scan',{attr:{y:45}},{attr:{y:228},ease:'none',
-      scrollTrigger:{trigger:'.settori',start:'top 85%',end:'bottom 25%',scrub:.6}});
+    var tratto={trigger:'.settori',start:'top 85%',end:'bottom 30%',scrub:.6};
+    if(window.strati3D){
+      var stato={v:.08};window.strati3D.galleria=stato.v;
+      gsap.to(stato,{v:1,ease:'none',scrollTrigger:tratto,onUpdate:function(){window.strati3D.galleria=stato.v}});
+    }else gsap.fromTo('.settori .scan',{attr:{y:45}},{attr:{y:228},ease:'none',scrollTrigger:tratto});
   });
 })();
 </script>
