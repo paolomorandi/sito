@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paolo Morandi Studio</title>
+<link rel="canonical" href="https://www.paolomorandi.eu/">
+<meta name="description" content="Paolo Morandi, scultore di formazione e progettista in Chianti: scansione 3D, prototipi, stampa 3D, taglio laser, software e AI su misura.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.paolomorandi.eu/">
+<meta property="og:title" content="Paolo Morandi Studio">
+<meta property="og:description" content="Paolo Morandi, scultore di formazione e progettista in Chianti: scansione 3D, prototipi, stampa 3D, taglio laser, software e AI su misura.">
+<meta property="og:image" content="https://www.paolomorandi.eu/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Piano: pietra serena come fondo, inchiostro per il testo, oltremare come unico accento.
+   Tutto allineato a sinistra su una colonna larga; l'unico gesto forte è la forma a strati in apertura. */
+:root{
+  --pietra:#FFFFFF; --carta:#F3F5F2; --inchiostro:#18201F; --grigio:#55605D;
+  --oltremare:#2636C8; --linea:#D3D8D3;
+  --display:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
+  --testo:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pietra);color:var(--inchiostro);font-family:var(--testo);font-size:1.0625rem;line-height:1.55}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:1.6rem}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--oltremare);outline-offset:3px}
+.pagina{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+section{padding:clamp(3rem,8vw,6rem) 0;border-top:1px solid var(--linea)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.testata{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 2rem;padding:1.3rem 0}
+.firma{font-family:var(--display);font-size:1.35rem;font-weight:600;text-decoration:none}
+.testata nav{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.5rem;font-size:.97rem}
+.testata nav a{text-decoration:none;padding:.3rem 0;border-bottom:1px solid transparent}
+.testata nav a:hover{border-bottom-color:var(--inchiostro)}
+.lingua{display:flex;border:1px solid var(--inchiostro);border-radius:999px;overflow:hidden}
+.lingua button{font:inherit;font-size:.85rem;font-weight:600;background:none;border:0;padding:.3rem .75rem;cursor:pointer;color:var(--inchiostro)}
+.lingua button[aria-pressed="true"]{background:var(--inchiostro);color:var(--carta)}
+</style>
+<header class="pagina testata">
+  <a class="firma" href="#inizio">Paolo Morandi</a>
+  <nav aria-label="Sezioni">
+    <a href="#servizi" data-en="Services">Servizi</a>
+    <a href="#metodo" data-en="Method">Metodo</a>
+    <a href="#chi-sono" data-en="About">Chi sono</a>
+    <a href="#contatti" data-en="Contact">Contatti</a>
+    <div class="lingua" role="group" aria-label="Lingua / Language">
+      <button type="button" id="lingua-it" aria-pressed="true">IT</button>
+      <button type="button" id="lingua-en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+</header>
+
+<style>
+.apertura{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;padding:clamp(1.5rem,5vw,4rem) 0 clamp(3rem,7vw,5.5rem)}
+.apertura h1{font-size:clamp(2.7rem,7.2vw,5.6rem);letter-spacing:-.015em}
+.apertura h1 em{font-weight:400}
+.apertura .intro{max-width:34rem;margin-top:1.6rem;font-size:1.15rem;color:var(--grigio)}
+.azioni{display:flex;flex-wrap:wrap;gap:.8rem 1.4rem;align-items:center;margin-top:2rem}
+.bottone{display:inline-block;background:var(--oltremare);color:#fff;text-decoration:none;font-weight:600;padding:.85rem 1.5rem;border-radius:2px}
+.bottone:hover{background:var(--inchiostro)}
+.forma{margin:0}
+.forma canvas{display:block;width:100%;aspect-ratio:4/5;max-height:560px}
+.forma figcaption{font-size:.9rem;color:var(--grigio);max-width:22rem;margin-top:.6rem}
+@media (max-width:760px){.apertura{grid-template-columns:1fr}.forma canvas{max-height:380px}}
+</style>
+<main id="inizio">
+<div class="pagina apertura">
+  <div>
+    <h1 data-en="From the sculpted form <em>to the finished part.</em>">Dalla forma scolpita <em>al pezzo finito.</em></h1>
+    <p class="intro" data-en="I am Paolo Morandi, a sculptor by training and a designer by trade. In my studio in Chianti I scan, model, 3D print and laser cut. For over ten years I have worked with Tuscany's luxury leather goods makers.">Sono Paolo Morandi, scultore di formazione e progettista di mestiere. Nel mio studio in Chianti scansiono, modello, stampo in 3D e taglio al laser. Da oltre dieci anni lavoro con la pelletteria di lusso toscana.</p>
+    <div class="azioni">
+      <a class="bottone" href="#contatti" data-en="Write to me">Scrivimi</a>
+      <a href="#servizi" data-en="See what I do">Guarda cosa faccio</a>
+    </div>
+  </div>
+  <figure class="forma">
+    <canvas id="strati" role="img" aria-label="Una forma scolpita che passa da nuvola di punti a strati di stampa"></canvas>
+    <figcaption data-en="Above, the points of a 3D scan. Below, the layers of a print. My work happens in between.">Sopra, i punti di una scansione. Sotto, gli strati di una stampa. In mezzo c'è il mio lavoro.</figcaption>
+  </figure>
+</div>
+
+<style>
+.servizi{list-style:none;margin:0;padding:0}
+.servizi li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:.5rem 3rem;padding:1.5rem 0;border-top:1px solid var(--linea)}
+.servizi li:last-child{border-bottom:1px solid var(--linea)}
+.servizi h3{font-size:1.55rem}
+.servizi p{max-width:36rem}
+.servizi .nota{display:block;margin-top:.4rem;font-size:.92rem;color:var(--grigio)}
+@media (max-width:700px){.servizi li{grid-template-columns:1fr}}
+</style>
+<section id="servizi"><div class="pagina">
+  <h2 data-en="What I do">Cosa faccio</h2>
+  <ul class="servizi">
+    <li>
+      <h3 data-en="3D scanning">Scansione 3D</h3>
+      <p><span data-en="I turn a real object into a precise digital model, ready to be modified, measured or reproduced.">Trasformo un oggetto reale in un modello digitale preciso, pronto da modificare, misurare o riprodurre.</span>
+      <span class="nota" data-en="Professional 3D scanner, owned by the studio.">Scanner 3D professionale, di proprietà dello studio.</span></p>
+    </li>
+    <li>
+      <h3 data-en="Prototypes and 3D printing">Prototipi e stampa 3D</h3>
+      <p><span data-en="Jigs, moulds and production tools, hardware and accessory prototypes, scale models. You hold the part in your hands before committing to production.">Dime, forme e attrezzi per la produzione, prototipi di minuteria e accessori, modelli in scala. Il pezzo lo provi in mano prima di decidere la produzione.</span>
+      <span class="nota" data-en="Large format FDM printing, with a network of printers for small batches.">Stampa FDM di grande formato, con una rete di stampanti per le piccole serie.</span></p>
+    </li>
+    <li>
+      <h3 data-en="Laser cutting and engraving">Taglio e incisione laser</h3>
+      <p><span data-en="Cut, engraved and heat-bent acrylic: displays, objects, custom parts with your logo.">Plexiglass tagliato, inciso e piegato a caldo: espositori, oggetti, pezzi su misura con il tuo marchio.</span>
+      <span class="nota" data-en="100 W CO2 laser, 960 × 600 mm bed.">Laser CO2 da 100 W, piano di lavoro 960 × 600 mm.</span></p>
+    </li>
+    <li>
+      <h3 data-en="Custom software and AI">Software e AI su misura</h3>
+      <p><span data-en="Small programs and AI assistants that take repetitive work off your desk: documents, quotes, records, checks.">Piccoli programmi e assistenti AI che tolgono dal tavolo il lavoro ripetitivo: documenti, preventivi, archivi, controlli.</span>
+      <span class="nota" data-en="I build them the way I work every day: directing AI agents on real programs.">Li costruisco come lavoro ogni giorno: dirigendo agenti AI su programmi veri.</span></p>
+    </li>
+    <li>
+      <h3 data-en="Art prints and objects">Stampe e oggetti d'arte</h3>
+      <p><span data-en="Engravings and objects in limited, numbered editions, made by hand with the help of the machines.">Incisioni e oggetti in tiratura limitata e numerata, fatti a mano con l'aiuto delle macchine.</span>
+      <span class="nota" data-en="In preparation.">In preparazione.</span></p>
+    </li>
+  </ul>
+</div></section>
+
+<style>
+.passi{list-style:none;counter-reset:passo;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+.passi li{counter-increment:passo;border-top:2px solid var(--inchiostro);padding-top:.9rem}
+.passi li::before{content:counter(passo);font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--oltremare);display:block;margin-bottom:.6rem}
+.passi h3{font-family:var(--testo);font-size:1.05rem;font-weight:600;line-height:1.3;margin-bottom:.35rem}
+.passi p{font-size:.97rem;color:var(--grigio)}
+@media (max-width:820px){.passi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.passi{grid-template-columns:1fr}}
+</style>
+<section id="metodo"><div class="pagina">
+  <h2 data-en="How we work together">Come lavoriamo insieme</h2>
+  <ol class="passi">
+    <li><h3 data-en="You tell me the problem">Mi racconti il problema</h3><p data-en="A part that doesn't exist, a slow step in production, an idea to test.">Un pezzo che non esiste, un passaggio lento in produzione, un'idea da provare.</p></li>
+    <li><h3 data-en="I scan or draw">Scansiono o disegno</h3><p data-en="I start from the real object or from a sketch and build the 3D model.">Parto dall'oggetto vero o da uno schizzo e costruisco il modello 3D.</p></li>
+    <li><h3 data-en="You try the prototype">Provi il prototipo</h3><p data-en="You get a physical part to test. We fix what doesn't work.">Ricevi un pezzo fisico da provare. Correggiamo quello che non va.</p></li>
+    <li><h3 data-en="Final part or small batch">Pezzo definitivo o piccola serie</h3><p data-en="I produce it in the studio or with trusted partners, depending on quantity.">Lo produco in studio o con partner di fiducia, secondo le quantità.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.settori{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2rem}
+.settori svg{display:block;width:100%;height:auto;margin-bottom:1rem;border-bottom:1px solid var(--linea)}
+.settori h3{font-size:1.4rem;margin-bottom:.45rem}
+.settori p{color:var(--grigio);font-size:.97rem}
+.avviso{margin-top:2rem;font-size:.9rem;color:var(--grigio)}
+@media (max-width:900px){.settori{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.settori{grid-template-columns:1fr}}
+</style>
+<section id="settori"><div class="pagina">
+  <h2 data-en="Where I work">Dove lavoro</h2>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="righe" width="400" height="7" patternUnits="userSpaceOnUse"><rect width="400" height="1" fill="#18201F" opacity=".55"/></pattern></defs></svg>
+  <div class="settori">
+    <div><svg viewBox="0 0 400 260" role="img" aria-hidden="true">
+      <clipPath id="sagoma1"><path fill-rule="evenodd" clip-rule="evenodd" d="M90 200 C40 120 110 30 200 40 C300 50 360 130 310 205 C290 235 110 235 90 200 Z M170 120 C150 150 190 185 225 165 C260 145 240 95 205 95 C190 95 178 105 170 120 Z"/></clipPath>
+      <g clip-path="url(#sagoma1)"><rect width="400" height="260" fill="url(#righe)"/><rect class="scan" y="150" width="400" height="3" fill="#2636C8"/></g>
+      <path fill="none" fill-rule="evenodd" stroke="#18201F" stroke-width="1.6" stroke-linejoin="round" d="M90 200 C40 120 110 30 200 40 C300 50 360 130 310 205 C290 235 110 235 90 200 Z M170 120 C150 150 190 185 225 165 C260 145 240 95 205 95 C190 95 178 105 170 120 Z"/>
+    </svg><h3 data-en="Art objects">Oggetti d'arte</h3><p data-en="Sculptures, objects and limited editions, from the model to the finished piece.">Sculture, oggetti e tirature limitate, dal modello al pezzo finito.</p></div>
+    <div><svg viewBox="0 0 400 260" role="img" aria-hidden="true">
+      <clipPath id="sagoma2"><path fill-rule="evenodd" clip-rule="evenodd" d="M20 185 C22 165 40 158 70 152 L150 118 C175 104 230 100 265 108 L330 140 C360 146 382 156 384 176 L384 190 L340 190 A32 32 0 0 0 276 190 L138 190 A32 32 0 0 0 74 190 L20 190 Z"/></clipPath>
+      <g clip-path="url(#sagoma2)"><rect width="400" height="260" fill="url(#righe)"/><rect class="scan" y="143" width="400" height="3" fill="#2636C8"/></g>
+      <path fill="none" fill-rule="evenodd" stroke="#18201F" stroke-width="1.6" stroke-linejoin="round" d="M20 185 C22 165 40 158 70 152 L150 118 C175 104 230 100 265 108 L330 140 C360 146 382 156 384 176 L384 190 L340 190 A32 32 0 0 0 276 190 L138 190 A32 32 0 0 0 74 190 L20 190 Z"/><g fill="#fff" stroke="#18201F" stroke-width="1.6"><circle cx="106" cy="190" r="26"/><circle cx="308" cy="190" r="26"/><circle cx="106" cy="190" r="9"/><circle cx="308" cy="190" r="9"/></g>
+    </svg><h3 data-en="Supercars and one-offs">Supercar e fuoriserie</h3><p data-en="Scale models, scans of existing parts and components for special projects.">Modelli in scala, scansioni di parti esistenti e componenti per progetti speciali.</p></div>
+    <div><svg viewBox="0 0 400 260" role="img" aria-hidden="true">
+      <clipPath id="sagoma3"><path fill-rule="evenodd" clip-rule="evenodd" d="M60 215 L60 175 L130 175 L130 130 A70 70 0 1 1 270 130 L270 175 L340 175 L340 215 Z M240 130 a40 40 0 1 0 -80 0 a40 40 0 1 0 80 0 Z M93 195 a8 8 0 1 0 -16 0 a8 8 0 1 0 16 0 Z M323 195 a8 8 0 1 0 -16 0 a8 8 0 1 0 16 0 Z"/></clipPath>
+      <g clip-path="url(#sagoma3)"><rect width="400" height="260" fill="url(#righe)"/><rect class="scan" y="129" width="400" height="3" fill="#2636C8"/></g>
+      <path fill="none" fill-rule="evenodd" stroke="#18201F" stroke-width="1.6" stroke-linejoin="round" d="M60 215 L60 175 L130 175 L130 130 A70 70 0 1 1 270 130 L270 175 L340 175 L340 215 Z M240 130 a40 40 0 1 0 -80 0 a40 40 0 1 0 80 0 Z M93 195 a8 8 0 1 0 -16 0 a8 8 0 1 0 16 0 Z M323 195 a8 8 0 1 0 -16 0 a8 8 0 1 0 16 0 Z"/>
+    </svg><h3 data-en="Technical machine parts">Parti tecniche per macchinari</h3><p data-en="Spare parts, jigs and tools printed to measure, also starting from a broken part.">Ricambi, dime e attrezzi stampati su misura, anche partendo da un pezzo rotto.</p></div>
+    <div><svg viewBox="0 0 400 260" role="img" aria-hidden="true">
+      <clipPath id="sagoma4"><path fill-rule="evenodd" clip-rule="evenodd" d="M52 108 C72 100 98 102 112 116 C140 150 200 162 252 168 C312 175 360 186 364 208 L364 226 L132 226 L122 234 L52 234 Z"/></clipPath>
+      <g clip-path="url(#sagoma4)"><rect width="400" height="260" fill="url(#righe)"/><rect class="scan" y="171" width="400" height="3" fill="#2636C8"/></g>
+      <path fill="none" fill-rule="evenodd" stroke="#18201F" stroke-width="1.6" stroke-linejoin="round" d="M52 108 C72 100 98 102 112 116 C140 150 200 162 252 168 C312 175 360 186 364 208 L364 226 L132 226 L122 234 L52 234 Z"/><path d="M52 212 L364 212" fill="none" stroke="#18201F" stroke-width="1.6"/>
+    </svg><h3 data-en="Footwear and fashion">Calzatura e moda</h3><p data-en="Prototypes of shoes, soles, hardware and accessories for those who produce for the major brands.">Prototipi di scarpe, suole, minuteria e accessori per chi produce per i grandi marchi.</p></div>
+  </div>
+  <p class="avviso" data-en="Illustrations. Photos of the work are coming soon.">Illustrazioni. Le foto dei lavori arrivano presto.</p>
+</div></section>
+
+<style>
+#chi-sono{background:var(--carta)}
+.chi{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(2rem,5vw,5rem)}
+.chi .racconto p{max-width:36rem}
+.chi .racconto p+p{margin-top:1rem}
+.chi .racconto p:first-of-type{font-family:var(--display);font-size:1.5rem;line-height:1.3}
+.scheda{margin:0;font-size:.97rem}
+.scheda div{padding:.75rem 0;border-top:1px solid var(--linea)}
+.scheda dt{color:var(--grigio);font-size:.88rem}
+.scheda dd{margin:0;font-weight:500}
+@media (max-width:760px){.chi{grid-template-columns:1fr}}
+</style>
+<section id="chi-sono"><div class="pagina">
+  <h2 data-en="About me">Chi sono</h2>
+  <div class="chi">
+    <div class="racconto">
+      <p data-en="I learned to look at a form by sculpting it. Today I do it with a scanner, a printer and a laser.">Ho imparato a guardare una forma scolpendola. Oggi lo faccio con uno scanner, una stampante e un laser.</p>
+      <p data-en="I graduated in Sculpture from the Academy of Fine Arts in Florence. Then came more than ten years in the Tuscan luxury leather goods district, working on prototypes and on taking products into production.">Mi sono diplomato in Scultura all'Accademia di Belle Arti di Firenze. Poi sono arrivati più di dieci anni nel distretto toscano della pelletteria di lusso, tra prototipi e messa in produzione.</p>
+      <p data-en="Along the way I have always written software: websites, apps and, today, tools built with artificial intelligence. I work from Chianti, between Florence and Siena, with the craftsman's care and up-to-date machines.">Nel frattempo ho sempre scritto software: siti, app e oggi strumenti costruiti con l'intelligenza artificiale. Lavoro dal Chianti, tra Firenze e Siena, con la cura dell'artigiano e macchine aggiornate.</p>
+    </div>
+    <dl class="scheda">
+      <div><dt data-en="Training">Formazione</dt><dd data-en="Diploma in Sculpture, Academy of Fine Arts, Florence">Diploma di Scultura, Accademia di Belle Arti di Firenze</dd></div>
+      <div><dt data-en="Experience">Esperienza</dt><dd data-en="Over 10 years in luxury leather goods">Oltre 10 anni nella pelletteria di lusso</dd></div>
+      <div><dt data-en="In the studio">In studio</dt><dd data-en="3D scanner, large format 3D printer, 100 W CO2 laser, acrylic bender">Scanner 3D, stampante 3D di grande formato, laser CO2 100 W, piegatrice per plexiglass</dd></div>
+      <div><dt data-en="Based in">Sede</dt><dd>Tavarnelle Val di Pesa, Chianti</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<style>
+#contatti{background:var(--inchiostro);color:var(--carta);border-top:0}
+#contatti h2{font-size:clamp(2.2rem,5.5vw,4rem);max-width:16ch}
+#contatti .invito{max-width:32rem;color:#B9C2BD;margin-bottom:2.2rem}
+.recapiti{display:flex;flex-wrap:wrap;gap:1.5rem 3.5rem;margin:0}
+.recapiti dt{font-size:.88rem;color:#B9C2BD}
+.recapiti dd{margin:0;font-family:var(--display);font-size:1.5rem}
+.recapiti a{text-decoration-thickness:1px;text-underline-offset:4px}
+#contatti :focus-visible{outline-color:#fff}
+.da-completare{border:1px dashed #8FA0FF;padding:0 .4rem;color:#C9D0FF}
+footer{background:var(--inchiostro);color:#B9C2BD;font-size:.88rem;padding:1.4rem 0 2rem}
+footer .pagina{border-top:1px solid #3A4543;padding-top:1.2rem;display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between}
+</style>
+<section id="contatti"><div class="pagina">
+  <h2 data-en="Do you have a part to make or a job to simplify?">Hai un pezzo da realizzare o un lavoro da semplificare?</h2>
+  <p class="invito" data-en="Write me two lines or send a photo. I reply within two working days with a first idea of how to do it.">Scrivimi due righe o mandami una foto. Ti rispondo entro due giorni lavorativi con una prima idea di come farlo.</p>
+  <dl class="recapiti">
+    <div><dt>Email</dt><dd><a href="mailto:hello@paolomorandi.eu">hello@paolomorandi.eu</a></dd></div>
+    <div><dt data-en="Phone and WhatsApp">Telefono e WhatsApp</dt><dd><a href="tel:+393403700839">+39 340 370 0839</a></dd></div>
+    <div><dt data-en="Studio">Studio</dt><dd>Tavarnelle Val di Pesa (FI)</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="pagina">
+  <span>© 2026 Paolo Morandi, www.paolomorandi.eu</span>
+  <span>P. IVA 06353860486</span>
+</div></footer>
+
+<script>
+(function(){
+  // Lingua: l'italiano è nel testo, l'inglese negli attributi data-en.
+  var nodi=document.querySelectorAll('[data-en]');
+  nodi.forEach(function(n){n.dataset.it=n.innerHTML});
+  function imposta(l){
+    nodi.forEach(function(n){n.innerHTML=l==='en'?n.dataset.en:n.dataset.it});
+    document.documentElement.lang=l;
+    document.getElementById('lingua-it').setAttribute('aria-pressed',l==='it');
+    document.getElementById('lingua-en').setAttribute('aria-pressed',l==='en');
+    try{localStorage.setItem('lingua',l)}catch(e){}
+  }
+  document.getElementById('lingua-it').addEventListener('click',function(){imposta('it')});
+  document.getElementById('lingua-en').addEventListener('click',function(){imposta('en')});
+  var salvata=null;try{salvata=localStorage.getItem('lingua')}catch(e){}
+  if(salvata==='en'||(!salvata&&!/^it/i.test(navigator.language||'it')))imposta('en');
+
+  // Forma a strati: punti di scansione sopra, strati di stampa sotto.
+  var c=document.getElementById('strati'),x=c.getContext('2d');
+  var fermo=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,STRATI=54,PUNTI=72;
+  function misura(){
+    var r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  }
+  function raggio(z){return .40+.21*Math.sin(z*3.3+.3)+.09*Math.sin(z*7.5)}
+  function disegna(t){
+    x.clearRect(0,0,W,H);
+    var S=Math.min(W*.62,H*.5),cx=W/2,base=H*.9,alt=H*.74;
+    var giro=t*.00028,avanza=fermo?.6:Math.min(1,(t*.00007)%1.25);
+    for(var i=0;i<STRATI;i++){
+      var z=i/(STRATI-1),R=raggio(z),stampato=z<=avanza,testa=stampato&&z+1/(STRATI-1)>avanza;
+      x.beginPath();
+      for(var k=0;k<=PUNTI;k++){
+        var a=k/PUNTI*Math.PI*2;
+        var r=R*(1+.17*Math.cos(3*a+z*2.4));
+        var px=cx+r*Math.cos(a+giro)*S;
+        var py=base-z*alt+r*Math.sin(a+giro)*S*.3;
+        if(stampato){k?x.lineTo(px,py):x.moveTo(px,py)}
+        else if(k%3===0){x.rect(px-.8,py-.8,1.6,1.6)}
+      }
+      if(stampato){
+        x.strokeStyle=testa?'#2636C8':'rgba(24,32,31,.6)';
+        x.lineWidth=testa?2.4:1;x.stroke();
+      }else{x.fillStyle='rgba(24,32,31,.42)';x.fill()}
+    }
+  }
+  function ciclo(t){disegna(t);requestAnimationFrame(ciclo)}
+  misura();
+  window.addEventListener('resize',function(){misura();if(fermo)disegna(9000)});
+  if(fermo)disegna(9000);else requestAnimationFrame(ciclo);
+})();
+</script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+// Animazioni GSAP. Se la libreria non si carica, la pagina resta tutta visibile e ferma.
+(function(){
+  if(!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',function(){
+    gsap.timeline({defaults:{ease:'power3.out',duration:.9}})
+      .from('.apertura h1',{y:48,opacity:0})
+      .from('.apertura .intro, .azioni',{y:24,opacity:0,stagger:.12},'-=.55')
+      .from('.forma',{opacity:0,scale:.94,duration:1.2},'-=.9');
+    [['.servizi li',.08],['.passi li',.12],['.settori > div',.1],['.chi .racconto p',.08],['.scheda div',.07],['.recapiti > div',.1]].forEach(function(g){
+      var el=gsap.utils.toArray(g[0]);
+      if(!el.length)return;
+      gsap.from(el,{y:28,opacity:0,duration:.8,ease:'power3.out',stagger:g[1],
+        scrollTrigger:{trigger:el[0].parentNode,start:'top 82%',once:true}});
+    });
+    gsap.from('#contatti h2',{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#contatti',start:'top 75%',once:true}});
+    // La riga blu scorre sulle illustrazioni mentre si scende, come una scansione.
+    gsap.fromTo('.settori .scan',{attr:{y:45}},{attr:{y:228},ease:'none',
+      scrollTrigger:{trigger:'.settori',start:'top 85%',end:'bottom 25%',scrub:.6}});
+  });
+})();
+</script>
+</body>
+</html>
