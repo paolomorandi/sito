@@ -206,6 +206,13 @@ section{padding:clamp(3rem,8vw,6rem) 0;border-top:1px solid var(--linea)}
 .chi .racconto p{max-width:36rem}
 .chi .racconto p+p{margin-top:1rem}
 .ritratto{margin:0 0 1.8rem}
+.referenze{margin-top:3rem;max-width:36rem}
+.referenze h3{font-family:var(--display);font-weight:500;font-size:1.25rem;margin:0 0 1.2rem}
+.referenze blockquote{margin:0 0 1.6rem;padding-left:1.1rem;border-left:2px solid var(--oltremare)}
+.referenze blockquote p{font-family:var(--display);font-style:italic;font-size:1.08rem;line-height:1.45;margin:0 0 .5rem}
+.referenze blockquote footer{font-size:.88rem;font-weight:600;color:var(--inchiostro);background:none;padding:0}
+.referenze blockquote footer span{display:block;font-weight:400;color:var(--grigio)}
+.referenze .fonte{font-size:.88rem;color:var(--grigio)}
 .ritratto img{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:1;object-fit:cover}
 .chi .racconto p:first-of-type{font-family:var(--display);font-size:1.5rem;line-height:1.3}
 .scheda{margin:0;font-size:.97rem}
@@ -221,6 +228,13 @@ section{padding:clamp(3rem,8vw,6rem) 0;border-top:1px solid var(--linea)}
       <p data-en="I learned to look at a form by sculpting it. Today I do it with a scanner, a printer and a laser.">Ho imparato a guardare una forma scolpendola. Oggi lo faccio con uno scanner, una stampante e un laser.</p>
       <p data-en="I graduated in Sculpture from the Academy of Fine Arts in Florence. Then came more than ten years in the Tuscan luxury leather goods district, working on prototypes and on taking products into production.">Mi sono diplomato in Scultura all'Accademia di Belle Arti di Firenze. Poi sono arrivati più di dieci anni nel distretto toscano della pelletteria di lusso, tra prototipi e messa in produzione.</p>
       <p data-en="Along the way I have always written software: websites, apps and, today, tools built with artificial intelligence. I work from Chianti, between Florence and Siena, with the craftsman's care and up-to-date machines.">Nel frattempo ho sempre scritto software: siti, app e oggi strumenti costruiti con l'intelligenza artificiale. Lavoro dal Chianti, tra Firenze e Siena, con la cura dell'artigiano e macchine aggiornate.</p>
+      <div class="referenze">
+        <h3 data-en="What people say">Dicono di me</h3>
+        <blockquote><p>«I highly recommend Paolo Morandi for roles within the luxury sector. With strong expertise in 3D design and additive manufacturing, Paolo consistently combines creativity, technical precision, and innovation to deliver exceptional results.»</p><footer>Gabriele Kadner<span data-en="Senior Sales Manager Systems">Senior Sales Manager Systems</span></footer></blockquote>
+        <blockquote><p>«Desidero ringraziarti ufficialmente per l'ottima collaborazione; capacità, dedizione e serietà sono alcune delle tue importanti doti.»</p><footer>Fabio Lamborghini</footer></blockquote>
+        <blockquote><p>«Puntuale, preciso e innovativo.»</p><footer>Enzo Anselmi<span data-en="Chairman of the Board, client">Presidente del Consiglio di Amministrazione, cliente</span></footer></blockquote>
+        <a class="fonte" href="https://www.linkedin.com/in/paolo-morandi/" target="_blank" rel="noopener" data-en="Recommendations on LinkedIn">Referenze su LinkedIn</a>
+      </div>
     </div>
     <div class="lato">
     <figure class="ritratto"><img src="Foto%20lavori/paolo-morandi.jpg" alt="Paolo Morandi" width="900" height="900" loading="lazy"></figure>
@@ -353,7 +367,7 @@ footer .pagina{border-top:1px solid #3A4543;padding-top:1.2rem;display:flex;flex
 const status=document.createElement('div');status.id='studio-load-status';status.setAttribute('role','status');document.querySelector('.forma').prepend(status);
 // Never display the old illustrative car or bag when the new module fails.
 const cards=document.querySelectorAll('.settori > div');for(const i of [1,3]){const svg=cards[i]?.querySelector('svg');if(svg)svg.style.display='none';}
-try{await import('./js/studio3d.js?v=7');}catch(e){status.textContent='Errore di caricamento del motore 3D. Ricarica la pagina. '+e.message;console.error(e);}
+try{await import('./js/studio3d.js?v=8');}catch(e){status.textContent='Errore di caricamento del motore 3D. Ricarica la pagina. '+e.message;console.error(e);}
 </script>
 </body>
 </html>
