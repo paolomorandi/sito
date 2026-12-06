@@ -272,7 +272,7 @@ footer .pagina{border-top:1px solid #3A4543;padding-top:1.2rem;display:flex;flex
   <p class="invito" data-en="Write me two lines or send a photo. I reply within two working days with a first idea of how to do it.">Scrivimi due righe o mandami una foto. Ti rispondo entro due giorni lavorativi con una prima idea di come farlo.</p>
   <dl class="recapiti">
     <div><dt>Email</dt><dd><a href="mailto:hello@paolomorandi.eu">hello@paolomorandi.eu</a></dd></div>
-    <div><dt data-en="Phone and WhatsApp">Telefono e WhatsApp</dt><dd><a href="tel:+393403700839">+39 340 370 0839</a></dd></div>
+    <div><dt>WhatsApp</dt><dd><a href="#contatti" id="apri-chat" role="button" data-en="Write to me on WhatsApp">Scrivimi su WhatsApp</a></dd></div>
     <div><dt data-en="Studio">Studio</dt><dd>Tavarnelle Val di Pesa (FI)</dd></div>
   </dl>
 </div></section>
@@ -371,6 +371,17 @@ const status=document.createElement('div');status.id='studio-load-status';status
 // Never display the old illustrative car or bag when the new module fails.
 const cards=document.querySelectorAll('.settori > div');for(const i of [1,3]){const svg=cards[i]?.querySelector('svg');if(svg)svg.style.display='none';}
 try{await import('./js/studio3d.js?v=8');}catch(e){status.textContent='Errore di caricamento del motore 3D. Ricarica la pagina. '+e.message;console.error(e);}
+</script>
+<script>
+(function(){
+  var t=document.getElementById('apri-chat');if(!t)return;
+  t.addEventListener('click',function(e){
+    e.preventDefault();
+    var u='https://wa.'+'me/'+[3,9,3,4,0,3,7,0,0,8,3,9].join('');
+    var f=window.open(u,'_blank');
+    if(f)f.opener=null;else location.href=u;
+  });
+})();
 </script>
 <script>
 (() => {
