@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Paolo Morandi</title>
+<meta name="description" content="Come il sito di Paolo Morandi tratta i dati, conta le visite e rispetta le tue scelte di privacy.">
+<link rel="canonical" href="https://www.paolomorandi.eu/privacy.html">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root {
+  --pietra: #FFFFFF;
+  --carta: #F3F5F2;
+  --inchiostro: #18201F;
+  --grigio: #55605D;
+  --oltremare: #2636C8;
+  --linea: #D3D8D3;
+  --display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
+  --testo: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--pietra); color: var(--inchiostro); font: 1.0625rem/1.55 var(--testo) }
+h1, h2 { margin: 0; font-family: var(--display); font-weight: 500; line-height: 1.08; text-wrap: balance }
+h1 { margin-top: 1.3rem; font-size: clamp(2.75rem, 8vw, 5rem) }
+h2 { font-size: clamp(1.65rem, 4vw, 2.3rem) }
+p { margin: .65rem 0 0 }
+a { color: inherit; text-underline-offset: 3px }
+:focus-visible { outline: 3px solid var(--oltremare); outline-offset: 3px }
+.pagina { max-width: 1280px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 48px) }
+.testata { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-block: 1.3rem }
+.firma { font: 600 1.35rem var(--display); text-decoration: none }
+.lingua { display: flex; border: 1px solid var(--inchiostro); border-radius: 999px }
+.lingua button { padding: .3rem .75rem; border: 0; border-radius: 999px; background: none; color: var(--inchiostro); font: 600 .85rem/1.55 var(--testo); cursor: pointer }
+.lingua button[aria-pressed="true"] { background: var(--inchiostro); color: var(--carta) }
+main { border-top: 1px solid var(--linea); padding-block: clamp(2rem, 5vw, 4.5rem) }
+.testo { max-width: 68ch }
+main a { color: var(--oltremare) }
+section { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--linea) }
+.aggiornato { margin-top: 2rem; color: var(--grigio); font-size: .9rem }
+footer { background: var(--inchiostro); color: #B9C2BD; font-size: .88rem; padding: 1.4rem 0 2rem }
+footer .pagina { border-top: 1px solid #3A4543; padding-top: 1.2rem }
+</style>
+</head>
+<body>
+<header class="pagina testata">
+  <a class="firma" href="./">Paolo Morandi</a>
+  <div class="lingua" role="group" aria-label="Lingua / Language">
+    <button type="button" id="lingua-it" aria-pressed="true">IT</button>
+    <button type="button" id="lingua-en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+  <div class="pagina">
+    <div class="testo">
+      <a href="./" data-en="← Back to the site">← Torna al sito</a>
+      <h1 data-en="Privacy notice">Informativa privacy</h1>
+
+      <section>
+        <h2 data-en="Who is responsible">Chi è il titolare</h2>
+        <p><span data-en="Paolo Morandi, VAT no. 06353860486, Tavarnelle Val di Pesa (FI), Italy. Contact">Paolo Morandi, P. IVA 06353860486, Tavarnelle Val di Pesa (FI). Contatto</span> <a href="mailto:hello@paolomorandi.eu">hello@paolomorandi.eu</a>.</p>
+      </section>
+
+      <section>
+        <h2 data-en="In brief">In breve</h2>
+        <p data-en="No cookies, profiling or advertising. All resources, including fonts, 3D models and scripts, are hosted on this site. Visit counts are sent to GoatCounter.">Nessun cookie, nessuna profilazione e nessuna pubblicità. Tutte le risorse, compresi caratteri, modelli 3D e script, sono ospitate sul sito. I conteggi delle visite vengono inviati a GoatCounter.</p>
+      </section>
+
+      <section>
+        <h2 data-en="Visit statistics (GoatCounter)">Statistiche delle visite (GoatCounter)</h2>
+        <p data-en="For each page you open, GoatCounter receives the page path, the referrer, the page title, the screen width and the parameters after the question mark in the page URL.">Per ogni pagina che apri, GoatCounter riceve il percorso della pagina, la provenienza della visita, il titolo della pagina, la larghezza dello schermo e i parametri dopo il punto interrogativo nell’indirizzo della pagina.</p>
+        <p data-en="The IP address and browser information are held in memory for up to eight hours to count visits. They are never saved to disk. The country is inferred and kept only as part of aggregate counts. GoatCounter does not share these data with third parties.">L’indirizzo IP e le informazioni sul browser restano in memoria per un massimo di otto ore per contare le visite. Non vengono salvati su disco. Il paese viene ricavato e conservato solo nei conteggi aggregati. GoatCounter non cede questi dati a terzi.</p>
+        <p data-en="The service is run from Ireland and uses Hetzner servers in Finland and Germany. My legitimate interest under Article 6(1)(f) of the GDPR is to know how many people visit the site and which pages they view.">Il servizio è gestito dall’Irlanda e usa server Hetzner in Finlandia e Germania. Il mio legittimo interesse, ai sensi dell’art. 6, par. 1, lett. f del GDPR, è sapere quante persone visitano il sito e quali pagine consultano.</p>
+        <p data-en="To opt out of visit counts, turn on Do Not Track or Global Privacy Control in your browser: the site respects both. Or open the address www.paolomorandi.eu/#toggle-goatcounter once: your browser will remember not to be counted (open it again to undo).">Per non essere contato, attiva Do Not Track o Global Privacy Control nel browser: il sito rispetta entrambe le impostazioni. Oppure apri una volta l’indirizzo www.paolomorandi.eu/#toggle-goatcounter: il tuo browser ricorderà di non essere contato (riaprilo per annullare).</p>
+        <p><a href="https://www.goatcounter.com/privacy" data-en="GoatCounter privacy notice">Informativa di GoatCounter</a></p>
+      </section>
+
+      <section>
+        <h2 data-en="Site hosting">Ospitalità del sito</h2>
+        <p data-en="GitHub Pages (GitHub Inc., USA) hosts this site. GitHub logs visitors’ IP addresses for the security of its service.">Il sito è ospitato su GitHub Pages (GitHub Inc., USA). GitHub registra l’indirizzo IP di chi visita per la sicurezza del servizio.</p>
+        <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" data-en="GitHub privacy statement">Informativa di GitHub</a></p>
+      </section>
+
+      <section>
+        <h2 data-en="Browser storage">Memoria del browser</h2>
+        <p><span data-en="The site stores only your chosen language in your browser, under the key">Il sito salva solo la lingua che scegli nel tuo browser, con la chiave</span> <code>lingua</code>. <span data-en="If you use the opt-out address above, it also stores the key">Se usi l’indirizzo per non essere contato, salva anche la chiave</span> <code>skipgc</code>. <span data-en="Neither is ever sent anywhere.">Nessuna delle due viene inviata a nessuno.</span></p>
+      </section>
+
+      <section>
+        <h2 data-en="When you contact me">Quando mi scrivi</h2>
+        <p data-en="If you contact me by email or WhatsApp, I use your details only to reply and, where relevant, to prepare a quote or do the work. I keep them for as long as needed for those purposes and to meet tax obligations.">Se mi scrivi per email o WhatsApp, uso i tuoi dati solo per risponderti e per un eventuale preventivo o lavoro. Li tengo per il tempo necessario a questi scopi e per gli obblighi fiscali.</p>
+        <p data-en="The WhatsApp button opens Meta’s WhatsApp service, which has its own privacy notice. LinkedIn is an external link and LinkedIn’s privacy notice applies there.">Il pulsante WhatsApp apre il servizio WhatsApp di Meta, che ha una sua informativa. LinkedIn è un link esterno e lì si applica l’informativa di LinkedIn.</p>
+      </section>
+
+      <section>
+        <h2 data-en="Your rights">I tuoi diritti</h2>
+        <p><span data-en="You can ask for access, correction, erasure, restriction or portability of your data, or object to its use (Articles 15–22 GDPR). Write to">Puoi chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei tuoi dati, oppure opporti al loro uso (artt. 15–22 GDPR). Scrivi a</span> <a href="mailto:hello@paolomorandi.eu">hello@paolomorandi.eu</a>.</p>
+        <p><span data-en="You can also lodge a complaint with the">Puoi anche presentare un reclamo al</span> <a href="https://www.garanteprivacy.it" data-en="Italian Data Protection Authority">Garante per la protezione dei dati personali</a>.</p>
+      </section>
+
+      <p class="aggiornato"><span data-en="Last updated">Ultimo aggiornamento</span> · <time datetime="2026-12-06" data-en="6 December 2026">6 dicembre 2026</time></p>
+    </div>
+  </div>
+</main>
+
+<footer><div class="pagina">
+  <span>© 2026 Paolo Morandi, www.paolomorandi.eu</span>
+</div></footer>
+
+<script>
+(() => {
+  const nodi = document.querySelectorAll('[data-en]');
+  const italiano = document.getElementById('lingua-it');
+  const inglese = document.getElementById('lingua-en');
+  nodi.forEach(n => { n.dataset.it = n.textContent; });
+
+  function imposta(lingua) {
+    nodi.forEach(n => { n.textContent = n.dataset[lingua]; });
+    document.documentElement.lang = lingua;
+    italiano.setAttribute('aria-pressed', lingua === 'it');
+    inglese.setAttribute('aria-pressed', lingua === 'en');
+    try { localStorage.setItem('lingua', lingua); } catch {}
+  }
+
+  italiano.addEventListener('click', () => imposta('it'));
+  inglese.addEventListener('click', () => imposta('en'));
+  let salvata;
+  try { salvata = localStorage.getItem('lingua'); } catch {}
+  if (salvata === 'en' || (!salvata && !/^it/i.test(navigator.language || 'it'))) imposta('en');
+})();
+</script>
+<script>
+(() => {
+  const dominio = location.hostname;
+  const sito = dominio === 'www.paolomorandi.eu' || dominio === 'paolomorandi.eu';
+  const escluso = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  window.goatcounter = {no_onload: !sito || escluso, no_events: true};
+
+})();
+</script>
+<script data-goatcounter="https://paolomorandi.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>
