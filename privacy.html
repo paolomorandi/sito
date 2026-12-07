@@ -32,7 +32,8 @@ a { color: inherit; text-underline-offset: 3px }
 :focus-visible { outline: 3px solid var(--oltremare); outline-offset: 3px }
 .pagina { max-width: 1280px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 48px) }
 .testata { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; padding-block: 1.3rem }
-.firma { font: 600 1.35rem var(--display); text-decoration: none }
+.firma { font: 600 1.35rem var(--display); text-decoration: none; display: inline-block }
+.firma img { display: block; width: clamp(150px, 16vw, 190px); height: auto }
 .lingua { display: flex; border: 1px solid var(--inchiostro); border-radius: 999px }
 .lingua button { padding: .3rem .75rem; border: 0; border-radius: 999px; background: none; color: var(--inchiostro); font: 600 .85rem/1.55 var(--testo); cursor: pointer }
 .lingua button[aria-pressed="true"] { background: var(--inchiostro); color: var(--carta) }
@@ -47,7 +48,7 @@ footer .pagina { border-top: 1px solid #3A4543; padding-top: 1.2rem }
 </head>
 <body>
 <header class="pagina testata">
-  <a class="firma" href="./">Paolo Morandi</a>
+  <a class="firma" href="./"><img src="Foto%20lavori/logo-paolo-morandi.png" alt="Paolo Morandi" width="760" height="384"></a>
   <div class="lingua" role="group" aria-label="Lingua / Language">
     <button type="button" id="lingua-it" aria-pressed="true">IT</button>
     <button type="button" id="lingua-en" aria-pressed="false">EN</button>
