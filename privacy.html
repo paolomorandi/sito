@@ -37,7 +37,7 @@ a { color: inherit; text-underline-offset: 3px }
 .lingua { display: flex; border: 1px solid var(--inchiostro); border-radius: 999px }
 .lingua button { padding: .3rem .75rem; border: 0; border-radius: 999px; background: none; color: var(--inchiostro); font: 600 .85rem/1.55 var(--testo); cursor: pointer }
 .lingua button[aria-pressed="true"] { background: var(--inchiostro); color: var(--carta) }
-main { border-top: 1px solid var(--linea); padding-block: clamp(2rem, 5vw, 4.5rem) }
+main { padding-block: clamp(2rem, 5vw, 4.5rem) }
 .testo { max-width: 68ch }
 main a { color: var(--oltremare) }
 section { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--linea) }
@@ -45,8 +45,8 @@ section { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--l
 footer { background: var(--inchiostro); color: #B9C2BD; font-size: .88rem; padding: 1.4rem 0 2rem }
 footer .pagina { border-top: 1px solid #3A4543; padding-top: 1.2rem }
 
-/* Testata fissa in alto con riga nera di 1 px a tutta larghezza (07/12/2026, richiesta di Paolo) */
-.testata{position:sticky;top:0;z-index:50;background:var(--pietra);border-image:linear-gradient(to top,#000 1px,var(--pietra) 1px) fill 0//0 100vmax}
+/* Testata fissa in alto con riga di 1 px a tutta larghezza, colore delle linee delle sezioni (07/12/2026, richiesta di Paolo) */
+.testata{position:sticky;top:0;z-index:50;background:var(--pietra);border-image:linear-gradient(to top,var(--linea) 1px,var(--pietra) 1px) fill 0//0 100vmax}
 html{scroll-padding-top:var(--alt-testata,9rem)}
 @media(max-width:760px){.testata{padding-block:.6rem;gap:.35rem 1rem}.firma img{width:104px}.testata nav{gap:.2rem 1.1rem;font-size:.92rem}.lingua button{padding:.2rem .6rem}}
 </style>
