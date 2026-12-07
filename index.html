@@ -61,6 +61,11 @@ section{padding:clamp(3rem,8vw,6rem) 0;border-top:1px solid var(--linea)}
 .lingua{display:flex;border:1px solid var(--inchiostro);border-radius:999px;overflow:hidden}
 .lingua button{font:inherit;font-size:.85rem;font-weight:600;background:none;border:0;padding:.3rem .75rem;cursor:pointer;color:var(--inchiostro)}
 .lingua button[aria-pressed="true"]{background:var(--inchiostro);color:var(--carta)}
+
+/* Testata fissa in alto con riga nera di 1 px a tutta larghezza (07/12/2026, richiesta di Paolo) */
+.testata{position:sticky;top:0;z-index:50;background:var(--pietra);border-image:linear-gradient(to top,#000 1px,var(--pietra) 1px) fill 0//0 100vmax}
+html{scroll-padding-top:var(--alt-testata,9rem)}
+@media(max-width:760px){.testata{padding-block:.6rem;gap:.35rem 1rem}.firma img{width:104px}.testata nav{gap:.2rem 1.1rem;font-size:.92rem}.lingua button{padding:.2rem .6rem}}
 </style>
 <header class="pagina testata">
   <a class="firma" href="#inizio"><img src="Foto%20lavori/logo-paolo-morandi.png" alt="Paolo Morandi" width="760" height="384"></a>
@@ -383,6 +388,7 @@ try{await import('./js/studio3d.js?v=8');}catch(e){status.textContent='Errore di
   });
 })();
 </script>
+<script>(()=>{const t=document.querySelector(".testata");if(!t)return;const f=()=>document.documentElement.style.setProperty("--alt-testata",(t.offsetHeight+8)+"px");f();addEventListener("resize",f);addEventListener("load",f)})();</script>
 <script>
 (() => {
   const dominio = location.hostname;

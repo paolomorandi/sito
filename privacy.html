@@ -44,6 +44,11 @@ section { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--l
 .aggiornato { margin-top: 2rem; color: var(--grigio); font-size: .9rem }
 footer { background: var(--inchiostro); color: #B9C2BD; font-size: .88rem; padding: 1.4rem 0 2rem }
 footer .pagina { border-top: 1px solid #3A4543; padding-top: 1.2rem }
+
+/* Testata fissa in alto con riga nera di 1 px a tutta larghezza (07/12/2026, richiesta di Paolo) */
+.testata{position:sticky;top:0;z-index:50;background:var(--pietra);border-image:linear-gradient(to top,#000 1px,var(--pietra) 1px) fill 0//0 100vmax}
+html{scroll-padding-top:var(--alt-testata,9rem)}
+@media(max-width:760px){.testata{padding-block:.6rem;gap:.35rem 1rem}.firma img{width:104px}.testata nav{gap:.2rem 1.1rem;font-size:.92rem}.lingua button{padding:.2rem .6rem}}
 </style>
 </head>
 <body>
